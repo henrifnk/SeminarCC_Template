@@ -1,0 +1,31 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library(bookdown)
+library(svglite)
+library(kableExtra)
+```
+
+# Topic 11 {#topic11}
+
+*Author: *
+
+*Supervisor: *
+
+*Degree: Bachelor/Master*
+
+## Abstract
+
+## Introduction
+
+## Methods
+
+## Results
+
+## Discussion
+
+## Conclusion
