@@ -2,7 +2,20 @@
 title: "<<BOOK_TITLE>>"
 author: "<<AUTHORS>>"
 date: "`r Sys.Date()`"
-bibliography: [book.bib, packages.bib]
+bibliography:
+  - bib/01-topic.bib
+  - bib/02-topic.bib
+  - bib/03-topic.bib
+  - bib/04-topic.bib
+  - bib/05-topic.bib
+  - bib/06-topic.bib
+  - bib/07-topic.bib
+  - bib/08-topic.bib
+  - bib/09-topic.bib
+  - bib/10-topic.bib
+  - bib/11-topic.bib
+  - bib/12-topic.bib
+  - packages.bib
 biblio-style: apalike
 link-citations: true
 colorlinks: true

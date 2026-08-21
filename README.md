@@ -25,10 +25,20 @@ Then:
 
 1. Replace `cover.jpg` with the cover image for this edition.
 2. Rename `NN_Topic.Rmd` to the actual chapter topics and rename the matching
-   `work/NN_Topic/` folders alongside them.
-3. Delete the chapters you do not need (the template ships 12).
-4. Write the preface paragraphs in `index.Rmd` and adjust `Package:` in `DESCRIPTION`.
-5. Empty `book.bib` — it is intentionally a stub.
+   `work/NN_Topic/` folders and `bib/NN-topic.bib` files alongside them. Use
+   **hyphens, not underscores**, in the `.bib` file names — see the note below.
+3. Delete the chapters you do not need (the template ships 12), together with
+   their `work/` folder and their `bib/` file.
+4. Update the `bibliography:` list in `index.Rmd` so it names exactly the `bib/`
+   files that still exist, with `packages.bib` last.
+5. Write the preface paragraphs in `index.Rmd` and adjust `Package:` in `DESCRIPTION`.
+6. Leave the `bib/*.bib` files empty — they are intentionally stubs.
+
+> **Do not put underscores in `.bib` file names.** Pandoc escapes `_` in the
+> `\bibdata{...}` line it writes for natbib, bibtex then reports
+> `I found no database files`, and the PDF build fails. The HTML build succeeds
+> either way, so the breakage is easy to miss. `bib/02-drought-prediction.bib`
+> is fine; `bib/02_drought_prediction.bib` is not.
 
 ## Structure
 
@@ -36,7 +46,7 @@ Then:
 index.Rmd            preface, book metadata, YAML header
 NN_Topic.Rmd         one file per chapter, rendered in filename order
 99-references.Rmd    bibliography, generates packages.bib
-book.bib             shared bibliography, add entries here
+bib/NN-topic.bib     one bibliography per chapter, add entries here
 _bookdown.yml        book filename, output dir, repo link
 _output.yml          gitbook / pdf_book / epub_book settings
 Makefile             `make` builds html, pdf and epub
@@ -46,9 +56,11 @@ work/NN_Topic/       per-chapter R, data, figures, results
 .github/workflows/   renders on push to master and deploys to gh-pages
 ```
 
-Chapters are matched to their working directory by name: the code behind
-`03_Topic.Rmd` lives in `work/03_Topic/R/`, its data in `work/03_Topic/data/`,
-and so on. Keep the two in sync when renaming.
+Chapters are matched to their working directory and bibliography by name: the
+code behind `03_Topic.Rmd` lives in `work/03_Topic/R/`, its data in
+`work/03_Topic/data/`, and its references in `bib/03-topic.bib`. Keep the three
+in sync when renaming, and mirror any rename in the `bibliography:` list in
+`index.Rmd`.
 
 ## Style guide for students
 
@@ -58,7 +70,8 @@ and so on. Keep the two in sync when renaming.
   it with `\@ref(mytopic)`.
 - Keep every path relative to the repository root, so the book builds on the CI
   runner as well as locally.
-- Cite via `[@key]` with the entry added to `book.bib`.
+- Cite via `[@key]` with the entry added to your own `bib/NN-topic.bib` — the
+  one matching your chapter. Do not add entries to another chapter's file.
 - Figures belong in a code chunk, not as a committed image, whenever they are
   produced by R.
 
