@@ -1,0 +1,452 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+]{krantz}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[]{natbib}
+\bibliographystyle{apalike}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage[bf,singlelinecheck=off]{caption}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{graphicx}
+\usepackage{enumitem}
+
+\usepackage{framed,color}
+\definecolor{shadecolor}{RGB}{248,248,248}
+
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\topfraction}{0.8}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\floatpagefraction}{0.75}
+
+\renewenvironment{quote}{\begin{VF}}{\end{VF}}
+\let\oldhref\href
+\renewcommand{\href}[2]{#2\footnote{\url{#1}}}
+
+\makeatletter
+\newenvironment{kframe}{%
+\medskip{}
+\setlength{\fboxsep}{.8em}
+ \def\at@end@of@kframe{}%
+ \ifinner\ifhmode%
+  \def\at@end@of@kframe{\end{minipage}}%
+  \begin{minipage}{\columnwidth}%
+ \fi\fi%
+ \def\FrameCommand##1{\hskip\@totalleftmargin \hskip-\fboxsep
+ \colorbox{shadecolor}{##1}\hskip-\fboxsep
+     % There is no \\@totalrightmargin, so:
+     \hskip-\linewidth \hskip-\@totalleftmargin \hskip\columnwidth}%
+ \MakeFramed {\advance\hsize-\width
+   \@totalleftmargin\z@ \linewidth\hsize
+   \@setminipage}}%
+ {\par\unskip\endMakeFramed%
+ \at@end@of@kframe}
+\makeatother
+
+\usepackage{makeidx}
+\makeindex
+
+\urlstyle{tt}
+
+\usepackage{amsthm}
+\makeatletter
+\def\thm@space@setup{%
+  \thm@preskip=8pt plus 2pt minus 4pt
+  \thm@postskip=\thm@preskip
+}
+\makeatother
+
+\frontmatter
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={\textless\textgreater{}},
+  pdfauthor={\textless\textgreater{}},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{\textless{}\textgreater{}}
+\author{\textless{}\textgreater{}}
+\date{2026-08-21}
+
+\begin{document}
+\maketitle
+
+% you may need to leave a few empty pages before the dedication page
+
+%\cleardoublepage\newpage\thispagestyle{empty}\null
+%\cleardoublepage\newpage\thispagestyle{empty}\null
+%\cleardoublepage\newpage
+\thispagestyle{empty}
+
+\begin{center}
+\end{center}
+
+\setlength{\abovedisplayskip}{-5pt}
+\setlength{\abovedisplayshortskip}{-5pt}
+
+{
+\setcounter{tocdepth}{0}
+\tableofcontents
+}
+\chapter*{Preface}\label{preface}
+
+
+\emph{Author: \textless{}\textgreater{}}
+
+\begin{center}\includegraphics[width=0.75\linewidth]{cover} \end{center}
+
+This book is the outcome of the seminar ``\textless{}\textgreater{}'' which took place in
+\textless{}\textgreater{} at the Department of Statistics, LMU Munich.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Creative Commons License}]{book_files/by-nc-sa.png}}
+\caption{Creative Commons License}
+\end{figure}
+
+This book is licensed under the \href{http://creativecommons.org/licenses/by-nc-sa/4.0/}{Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License}.
+
+\mainmatter
+
+\section*{Technical Setup}\label{technical-setup}
+
+
+The book chapters are written in the Markdown language.
+To combine R-code and Markdown, we used rmarkdown.
+The book was compiled with the bookdown package.
+We collaborated using git and github.
+For details, head over to the \href{https://github.com/\%3C\%3CGH_USER\%3E\%3E/\%3C\%3CREPO\%3E\%3E}{book's repository}.
+
+\chapter{Topic 01}\label{topic01}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract}
+
+\section{Introduction}\label{introduction}
+
+\section{Methods}\label{methods}
+
+\section{Results}\label{results}
+
+\section{Discussion}\label{discussion}
+
+\section{Conclusion}\label{conclusion}
+
+\chapter{Topic 02}\label{topic02}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-1}
+
+\section{Introduction}\label{introduction-1}
+
+\section{Methods}\label{methods-1}
+
+\section{Results}\label{results-1}
+
+\section{Discussion}\label{discussion-1}
+
+\section{Conclusion}\label{conclusion-1}
+
+\chapter{Topic 03}\label{topic03}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-2}
+
+\section{Introduction}\label{introduction-2}
+
+\section{Methods}\label{methods-2}
+
+\section{Results}\label{results-2}
+
+\section{Discussion}\label{discussion-2}
+
+\section{Conclusion}\label{conclusion-2}
+
+\chapter{Topic 04}\label{topic04}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-3}
+
+\section{Introduction}\label{introduction-3}
+
+\section{Methods}\label{methods-3}
+
+\section{Results}\label{results-3}
+
+\section{Discussion}\label{discussion-3}
+
+\section{Conclusion}\label{conclusion-3}
+
+\chapter{Topic 05}\label{topic05}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-4}
+
+\section{Introduction}\label{introduction-4}
+
+\section{Methods}\label{methods-4}
+
+\section{Results}\label{results-4}
+
+\section{Discussion}\label{discussion-4}
+
+\section{Conclusion}\label{conclusion-4}
+
+\chapter{Topic 06}\label{topic06}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-5}
+
+\section{Introduction}\label{introduction-5}
+
+\section{Methods}\label{methods-5}
+
+\section{Results}\label{results-5}
+
+\section{Discussion}\label{discussion-5}
+
+\section{Conclusion}\label{conclusion-5}
+
+\chapter{Topic 07}\label{topic07}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-6}
+
+\section{Introduction}\label{introduction-6}
+
+\section{Methods}\label{methods-6}
+
+\section{Results}\label{results-6}
+
+\section{Discussion}\label{discussion-6}
+
+\section{Conclusion}\label{conclusion-6}
+
+\chapter{Topic 08}\label{topic08}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-7}
+
+\section{Introduction}\label{introduction-7}
+
+\section{Methods}\label{methods-7}
+
+\section{Results}\label{results-7}
+
+\section{Discussion}\label{discussion-7}
+
+\section{Conclusion}\label{conclusion-7}
+
+\chapter{Topic 09}\label{topic09}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-8}
+
+\section{Introduction}\label{introduction-8}
+
+\section{Methods}\label{methods-8}
+
+\section{Results}\label{results-8}
+
+\section{Discussion}\label{discussion-8}
+
+\section{Conclusion}\label{conclusion-8}
+
+\chapter{Topic 10}\label{topic10}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-9}
+
+\section{Introduction}\label{introduction-9}
+
+\section{Methods}\label{methods-9}
+
+\section{Results}\label{results-9}
+
+\section{Discussion}\label{discussion-9}
+
+\section{Conclusion}\label{conclusion-9}
+
+\chapter{Topic 11}\label{topic11}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-10}
+
+\section{Introduction}\label{introduction-10}
+
+\section{Methods}\label{methods-10}
+
+\section{Results}\label{results-10}
+
+\section{Discussion}\label{discussion-10}
+
+\section{Conclusion}\label{conclusion-10}
+
+\chapter{Topic 12}\label{topic12}
+
+\emph{Author: }
+
+\emph{Supervisor: }
+
+\emph{Degree: Bachelor/Master}
+
+\section{Abstract}\label{abstract-11}
+
+\section{Introduction}\label{introduction-11}
+
+\section{Methods}\label{methods-11}
+
+\section{Results}\label{results-11}
+
+\section{Discussion}\label{discussion-11}
+
+\section{Conclusion}\label{conclusion-11}
+
+\bibliography{bib/01-topic.bib,bib/02-topic.bib,bib/03-topic.bib,bib/04-topic.bib,bib/05-topic.bib,bib/06-topic.bib,bib/07-topic.bib,bib/08-topic.bib,bib/09-topic.bib,bib/10-topic.bib,bib/11-topic.bib,bib/12-topic.bib,packages.bib}
+
+\backmatter
+\printindex
+
+\end{document}
